@@ -219,6 +219,30 @@
     <string name="risk_badge_very_high">Risk: very high</string>
 
     <!-- Charlson comorbidity index -->
+    <string name="charlson_section_cardiovascular">Cardiovascular system</string>
+    <string name="charlson_section_cardiovascular_info">Myocardial infarction, heart failure, peripheral arterial disease and stroke/TIA add 1 point each.</string>
+    <string name="charlson_section_neurology">Neurology and psychiatry</string>
+    <string name="charlson_section_neurology_info">Dementia adds 1 point; hemiplegia or paraplegia adds 2.</string>
+    <string name="charlson_section_pulmonary">Lungs and connective tissue</string>
+    <string name="charlson_section_pulmonary_info">Chronic lung disease and connective tissue disease add 1 point each.</string>
+    <string name="charlson_section_liver">Liver and GI tract</string>
+    <string name="charlson_section_liver_info">Peptic ulcer adds 1 point. Liver disease is graded and counts once — pick one option.</string>
+    <string name="charlson_section_renal">Kidneys and endocrine system</string>
+    <string name="charlson_section_renal_info">Moderate or severe kidney disease adds 2 points. Diabetes is graded and counts once — pick one option.</string>
+    <string name="charlson_section_oncology">Oncology, blood and infections</string>
+    <string name="charlson_section_oncology_info">Tumour is graded and counts once. Leukaemia and lymphoma add 2 points each, AIDS adds 6.</string>
+    <string name="charlson_liver_group">Liver disease</string>
+    <string name="charlson_liver_none">none</string>
+    <string name="charlson_liver_mild">without portal hypertension</string>
+    <string name="charlson_liver_severe">with portal hypertension</string>
+    <string name="charlson_diabetes_group">Diabetes</string>
+    <string name="charlson_diabetes_none">none</string>
+    <string name="charlson_diabetes_uncomplicated">without end-organ damage</string>
+    <string name="charlson_diabetes_severe">with end-organ damage</string>
+    <string name="charlson_tumor_group">Tumour</string>
+    <string name="charlson_tumor_none">none</string>
+    <string name="charlson_tumor_solid">solid, without metastases</string>
+    <string name="charlson_tumor_metastatic">metastatic</string>
     <string name="name_charlson_score">Charlson Comorbidity Index</string>
     <string name="subtitle_charlson_score">Comorbidity index and 10-year survival</string>
     <string name="charlson_age">Age</string>
@@ -239,26 +263,14 @@
     <string name="charlson_connective_tissue_info">Systemic lupus erythematosus, rheumatoid arthritis, systemic vasculitis and similar conditions.</string>
     <string name="charlson_ulcer">Peptic ulcer disease</string>
     <string name="charlson_ulcer_info">History of gastric or duodenal ulcer.</string>
-    <string name="charlson_mild_liver">Liver disease without portal hypertension</string>
-    <string name="charlson_mild_liver_info">Chronic hepatitis or cirrhosis without signs of portal hypertension.</string>
-    <string name="charlson_diabetes">Diabetes without end-organ damage</string>
-    <string name="charlson_diabetes_info">Diabetes without damage to the kidneys, eyes, nerves or foot.</string>
     <string name="charlson_hemiplegia">Hemiplegia or paraplegia</string>
     <string name="charlson_hemiplegia_info">Persistent paresis or paralysis of any age.</string>
     <string name="charlson_renal">Moderate or severe kidney disease</string>
     <string name="charlson_renal_info">Moderate or severe CKD, including dialysis.</string>
-    <string name="charlson_diabetes_end_organ">Diabetes with end-organ damage</string>
-    <string name="charlson_diabetes_end_organ_info">Diabetic nephropathy, retinopathy, neuropathy or diabetic foot syndrome.</string>
-    <string name="charlson_solid_tumor">Solid tumour</string>
-    <string name="charlson_solid_tumor_info">Solid tumour without metastases, including long cured.</string>
     <string name="charlson_leukemia">Leukaemia</string>
     <string name="charlson_leukemia_info">Leukaemia at any stage.</string>
     <string name="charlson_lymphoma">Lymphoma</string>
     <string name="charlson_lymphoma_info">Lymphoma, including Hodgkin disease.</string>
-    <string name="charlson_moderate_liver">Liver disease with portal hypertension</string>
-    <string name="charlson_moderate_liver_info">Cirrhosis with portal hypertension, without hepatic encephalopathy.</string>
-    <string name="charlson_metastatic">Metastatic tumour</string>
-    <string name="charlson_metastatic_info">Solid tumour with metastases.</string>
     <string name="charlson_aids">AIDS</string>
     <string name="charlson_aids_info">AIDS, not just HIV carriage.</string>
 

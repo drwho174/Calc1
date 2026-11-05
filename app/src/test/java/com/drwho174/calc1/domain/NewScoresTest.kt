@@ -15,18 +15,48 @@ class CharlsonComorbidityIndexTest {
     }
 
     @Test
-    fun indexSumsConditionsAndAge() {
+    fun indexSumsConditionsGradationsAndAge() {
         val input = CharlsonInput(
             conditions = setOf(
                 CharlsonCondition.MYOCARDIAL_INFARCTION,
                 CharlsonCondition.MODERATE_RENAL_DISEASE,
-                CharlsonCondition.METASTATIC_TUMOR,
             ),
+            tumor = TumorSeverity.METASTATIC,
             age = 65,
         )
 
-        // 1 + 2 + 6 состояния, плюс 2 балла за возраст.
+        // 1 + 2 состояния, 6 за метастатическую опухоль и 2 за возраст.
         assertEquals(11, charlsonIndex(input))
+    }
+
+    @Test
+    fun gradedConditionsCountOnceAsOneValue() {
+        // Диабет: 1 за «без поражения», 2 за «с поражением» — но не 3 вместе.
+        assertEquals(1, charlsonIndex(CharlsonInput(diabetes = DiabetesSeverity.WITHOUT_END_ORGAN_DAMAGE, age = 30)))
+        assertEquals(2, charlsonIndex(CharlsonInput(diabetes = DiabetesSeverity.WITH_END_ORGAN_DAMAGE, age = 30)))
+
+        // Печень: 1 без портальной гипертензии, 3 с ней.
+        assertEquals(1, charlsonIndex(CharlsonInput(liver = LiverSeverity.MILD, age = 30)))
+        assertEquals(3, charlsonIndex(CharlsonInput(liver = LiverSeverity.MODERATE_SEVERE, age = 30)))
+
+        // Опухоль: 2 за солидную, 6 за метастатическую.
+        assertEquals(2, charlsonIndex(CharlsonInput(tumor = TumorSeverity.SOLID, age = 30)))
+        assertEquals(6, charlsonIndex(CharlsonInput(tumor = TumorSeverity.METASTATIC, age = 30)))
+    }
+
+    @Test
+    fun noneGradationsAddNothing() {
+        assertEquals(
+            0,
+            charlsonIndex(
+                CharlsonInput(
+                    diabetes = DiabetesSeverity.NONE,
+                    liver = LiverSeverity.NONE,
+                    tumor = TumorSeverity.NONE,
+                    age = 30,
+                ),
+            ),
+        )
     }
 
     @Test

@@ -82,6 +82,34 @@ class NewScoresScreenTest {
         compose.onNodeWithText("Выживаемость, 10 лет · 77 %").assertExists()
         compose.onNodeWithText("Риск: средний").assertExists()
         compose.onRoot().captureRoboImage("src/test/screenshots/calc_charlson.png")
+
+        // Радиогруппы диабета и опухоли — во второй половине экрана.
+        compose.onNodeWithText("Сахарный диабет").performScrollTo()
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("src/test/screenshots/calc_charlson_scrolled.png")
+    }
+
+    @Test
+    fun charlson_gradedDiabetesCountsOnce() {
+        compose.setContent { Calc1Theme { CharlsonScreen() } }
+
+        compose.onAllNodes(hasSetTextAction())[0].performTextInput("70")
+        compose.waitForIdle()
+
+        // Прокручиваем до конца списка: нижняя панель перекрывает последние
+        // строки, и точечная прокрутка к пункту оставила бы его под панелью.
+        compose.onNodeWithText("СПИД").performScrollTo()
+        compose.waitForIdle()
+
+        // Сначала «без поражения», затем «с поражением»: балл за диабет
+        // должен остаться 2, а не сложиться в 3.
+        compose.onNodeWithText("без поражения органов-мишеней").performClick()
+        compose.onNodeWithText("с поражением органов").performClick()
+        compose.waitForIdle()
+
+        // 3 за возраст + 2 за диабет = 5 баллов.
+        compose.onNodeWithText("5 баллов").assertExists()
+        compose.onNodeWithText("Риск: высокий").assertExists()
     }
 
     @Test

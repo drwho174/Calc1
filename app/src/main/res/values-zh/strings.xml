@@ -219,6 +219,30 @@
     <string name="risk_badge_very_high">风险：很高</string>
 
     <!-- Charlson comorbidity index -->
+    <string name="charlson_section_cardiovascular">心血管系统</string>
+    <string name="charlson_section_cardiovascular_info">心肌梗死、心力衰竭、外周动脉疾病和脑卒中/TIA 各加 1 分。</string>
+    <string name="charlson_section_neurology">神经与精神</string>
+    <string name="charlson_section_neurology_info">痴呆加 1 分，偏瘫或截瘫加 2 分。</string>
+    <string name="charlson_section_pulmonary">肺与结缔组织</string>
+    <string name="charlson_section_pulmonary_info">慢性肺疾病和结缔组织病各加 1 分。</string>
+    <string name="charlson_section_liver">肝脏与胃肠道</string>
+    <string name="charlson_section_liver_info">消化性溃疡加 1 分。肝病按分级只计一次，请选择一个选项。</string>
+    <string name="charlson_section_renal">肾脏与内分泌系统</string>
+    <string name="charlson_section_renal_info">中度或重度肾病加 2 分。糖尿病按分级只计一次，请选择一个选项。</string>
+    <string name="charlson_section_oncology">肿瘤、血液与感染</string>
+    <string name="charlson_section_oncology_info">肿瘤只计一次。白血病和淋巴瘤各加 2 分，艾滋病加 6 分。</string>
+    <string name="charlson_liver_group">肝病</string>
+    <string name="charlson_liver_none">无</string>
+    <string name="charlson_liver_mild">无门静脉高压</string>
+    <string name="charlson_liver_severe">伴门静脉高压</string>
+    <string name="charlson_diabetes_group">糖尿病</string>
+    <string name="charlson_diabetes_none">无</string>
+    <string name="charlson_diabetes_uncomplicated">无靶器官损害</string>
+    <string name="charlson_diabetes_severe">伴靶器官损害</string>
+    <string name="charlson_tumor_group">肿瘤</string>
+    <string name="charlson_tumor_none">无</string>
+    <string name="charlson_tumor_solid">实体瘤，无转移</string>
+    <string name="charlson_tumor_metastatic">转移性</string>
     <string name="name_charlson_score">Charlson 合并症指数</string>
     <string name="subtitle_charlson_score">合并症指数与 10 年生存率</string>
     <string name="charlson_age">年龄</string>
@@ -239,26 +263,14 @@
     <string name="charlson_connective_tissue_info">系统性红斑狼疮、类风湿关节炎、系统性血管炎及类似疾病。</string>
     <string name="charlson_ulcer">消化性溃疡病</string>
     <string name="charlson_ulcer_info">有胃或十二指肠溃疡史。</string>
-    <string name="charlson_mild_liver">无门静脉高压的肝病</string>
-    <string name="charlson_mild_liver_info">无门静脉高压征象的慢性肝炎或肝硬化。</string>
-    <string name="charlson_diabetes">无靶器官损害的糖尿病</string>
-    <string name="charlson_diabetes_info">未累及肾脏、眼、神经或足的糖尿病。</string>
     <string name="charlson_hemiplegia">偏瘫或截瘫</string>
     <string name="charlson_hemiplegia_info">任何时期存在的持续瘫痪或无力。</string>
     <string name="charlson_renal">中度或重度肾病</string>
     <string name="charlson_renal_info">中度或重度慢性肾病，包括透析。</string>
-    <string name="charlson_diabetes_end_organ">伴靶器官损害的糖尿病</string>
-    <string name="charlson_diabetes_end_organ_info">糖尿病肾病、视网膜病变、神经病变或糖尿病足。</string>
-    <string name="charlson_solid_tumor">实体瘤</string>
-    <string name="charlson_solid_tumor_info">无转移的实体瘤，包括已治愈多年者。</string>
     <string name="charlson_leukemia">白血病</string>
     <string name="charlson_leukemia_info">任何阶段的白血病。</string>
     <string name="charlson_lymphoma">淋巴瘤</string>
     <string name="charlson_lymphoma_info">淋巴瘤，包括霍奇金病。</string>
-    <string name="charlson_moderate_liver">伴门静脉高压的肝病</string>
-    <string name="charlson_moderate_liver_info">伴门静脉高压的肝硬化，无肝性脑病。</string>
-    <string name="charlson_metastatic">转移性肿瘤</string>
-    <string name="charlson_metastatic_info">伴转移的实体瘤。</string>
     <string name="charlson_aids">艾滋病</string>
     <string name="charlson_aids_info">艾滋病，而不仅是 HIV 携带。</string>
 

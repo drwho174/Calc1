@@ -219,6 +219,30 @@
     <string name="risk_badge_very_high">Риск: очень высокий</string>
 
     <!-- Charlson comorbidity index -->
+    <string name="charlson_section_cardiovascular">Сердечно-сосудистая система</string>
+    <string name="charlson_section_cardiovascular_info">Инфаркт миокарда, сердечная недостаточность, заболевания периферических артерий и ОНМК/ТИА дают по 1 баллу.</string>
+    <string name="charlson_section_neurology">Неврология и психика</string>
+    <string name="charlson_section_neurology_info">Деменция даёт 1 балл, гемиплегия или параплегия — 2.</string>
+    <string name="charlson_section_pulmonary">Лёгкие и соединительная ткань</string>
+    <string name="charlson_section_pulmonary_info">Хроническое заболевание лёгких и болезнь соединительной ткани дают по 1 баллу.</string>
+    <string name="charlson_section_liver">Печень и ЖКТ</string>
+    <string name="charlson_section_liver_info">Язвенная болезнь даёт 1 балл. Заболевание печени учитывается один раз — выберите один вариант.</string>
+    <string name="charlson_section_renal">Почки и эндокринная система</string>
+    <string name="charlson_section_renal_info">Болезнь почек даёт 2 балла. Диабет учитывается один раз — выберите один вариант.</string>
+    <string name="charlson_section_oncology">Онкология, кровь и инфекции</string>
+    <string name="charlson_section_oncology_info">Опухоль учитывается один раз. Лейкоз и лимфома дают по 2 балла, СПИД — 6.</string>
+    <string name="charlson_liver_group">Заболевание печени</string>
+    <string name="charlson_liver_none">нет</string>
+    <string name="charlson_liver_mild">без портальной гипертензии</string>
+    <string name="charlson_liver_severe">с портальной гипертензией</string>
+    <string name="charlson_diabetes_group">Сахарный диабет</string>
+    <string name="charlson_diabetes_none">нет</string>
+    <string name="charlson_diabetes_uncomplicated">без поражения органов-мишеней</string>
+    <string name="charlson_diabetes_severe">с поражением органов</string>
+    <string name="charlson_tumor_group">Опухоль</string>
+    <string name="charlson_tumor_none">нет</string>
+    <string name="charlson_tumor_solid">солидная, без метастазов</string>
+    <string name="charlson_tumor_metastatic">метастатическая</string>
     <string name="name_charlson_score">Шкала Чарлсона</string>
     <string name="subtitle_charlson_score">Индекс коморбидности и 10-летняя выживаемость</string>
     <string name="charlson_age">Возраст</string>
@@ -239,26 +263,14 @@
     <string name="charlson_connective_tissue_info">Системная красная волчанка, ревматоидный артрит, системные васкулиты и подобные заболевания.</string>
     <string name="charlson_ulcer">Язвенная болезнь</string>
     <string name="charlson_ulcer_info">Язвенная болезнь желудка или двенадцатиперстной кишки в анамнезе.</string>
-    <string name="charlson_mild_liver">Заболевание печени без портальной гипертензии</string>
-    <string name="charlson_mild_liver_info">Хронический гепатит или цирроз без признаков портальной гипертензии.</string>
-    <string name="charlson_diabetes">Сахарный диабет без поражения органов</string>
-    <string name="charlson_diabetes_info">Диабет без поражения почек, глаз, нервов или стопы.</string>
     <string name="charlson_hemiplegia">Гемиплегия или параплегия</string>
     <string name="charlson_hemiplegia_info">Стойкий парез или паралич любой давности.</string>
     <string name="charlson_renal">Умеренная или тяжёлая болезнь почек</string>
     <string name="charlson_renal_info">ХБП средней или тяжёлой стадии, в том числе программный диализ.</string>
-    <string name="charlson_diabetes_end_organ">Диабет с поражением органов</string>
-    <string name="charlson_diabetes_end_organ_info">Диабетическая нефропатия, ретинопатия, нейропатия или синдром диабетической стопы.</string>
-    <string name="charlson_solid_tumor">Солидная опухоль</string>
-    <string name="charlson_solid_tumor_info">Солидная опухоль без метастазов, включая давно излеченную.</string>
     <string name="charlson_leukemia">Лейкоз</string>
     <string name="charlson_leukemia_info">Лейкоз в любом периоде течения.</string>
     <string name="charlson_lymphoma">Лимфома</string>
     <string name="charlson_lymphoma_info">Лимфома, включая лимфогранулематоз.</string>
-    <string name="charlson_moderate_liver">Заболевание печени с портальной гипертензией</string>
-    <string name="charlson_moderate_liver_info">Цирроз с портальной гипертензией, без печёночной энцефалопатии.</string>
-    <string name="charlson_metastatic">Метастатическая опухоль</string>
-    <string name="charlson_metastatic_info">Солидная опухоль с метастазами.</string>
     <string name="charlson_aids">СПИД</string>
     <string name="charlson_aids_info">СПИД, а не только носительство ВИЧ.</string>
 

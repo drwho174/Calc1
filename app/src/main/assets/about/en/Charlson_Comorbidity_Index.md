@@ -13,6 +13,8 @@ after the age of 50.
 | **3** | Liver disease with portal hypertension |
 | **6** | Metastatic tumour, AIDS |
 
+Three conditions are graded and count **once**: diabetes (1 or 2 points), liver disease (1 or 3) and tumour (2 or 6). In the app each is a single-choice group of three options.
+
 ### Age
 
 | Age | Points |

@@ -5,6 +5,10 @@ package com.drwho174.calc1.domain
  *
  * Веса взяты из оригинальной публикации: 1/2/3/6 баллов за состояние,
  * плюс возрастная поправка (+1 балл за каждую декаду после 50 лет).
+ *
+ * Три состояния в оригинале имеют градации, а не считаются дважды: диабет,
+ * заболевание печени и опухоль. Они вынесены в отдельные enum'ы с нулевым
+ * вариантом «нет», поэтому двойной счёт невозможен по построению.
  */
 enum class CharlsonCondition(val points: Int) {
     MYOCARDIAL_INFARCTION(1),
@@ -15,17 +19,32 @@ enum class CharlsonCondition(val points: Int) {
     CHRONIC_PULMONARY_DISEASE(1),
     CONNECTIVE_TISSUE_DISEASE(1),
     PEPTIC_ULCER_DISEASE(1),
-    MILD_LIVER_DISEASE(1),
-    DIABETES(1),
     HEMIPLEGIA(2),
     MODERATE_RENAL_DISEASE(2),
-    DIABETES_WITH_END_ORGAN_DAMAGE(2),
-    SOLID_TUMOR(2),
     LEUKEMIA(2),
     LYMPHOMA(2),
-    MODERATE_SEVERE_LIVER_DISEASE(3),
-    METASTATIC_TUMOR(6),
     AIDS(6),
+}
+
+/** Сахарный диабет: 0 — нет, 1 — без поражения органов, 2 — с поражением. */
+enum class DiabetesSeverity(val points: Int) {
+    NONE(0),
+    WITHOUT_END_ORGAN_DAMAGE(1),
+    WITH_END_ORGAN_DAMAGE(2),
+}
+
+/** Заболевание печени: 0 — нет, 1 — без портальной гипертензии, 3 — с ней. */
+enum class LiverSeverity(val points: Int) {
+    NONE(0),
+    MILD(1),
+    MODERATE_SEVERE(3),
+}
+
+/** Опухоль: 0 — нет, 2 — солидная без метастазов, 6 — метастатическая. */
+enum class TumorSeverity(val points: Int) {
+    NONE(0),
+    SOLID(2),
+    METASTATIC(6),
 }
 
 /** Возрастная поправка: по одному баллу за каждую декаду начиная с 50 лет. */
@@ -35,13 +54,20 @@ fun charlsonAgePoints(age: Int): Int = when {
 }
 
 data class CharlsonInput(
-    val conditions: Set<CharlsonCondition>,
+    val conditions: Set<CharlsonCondition> = emptySet(),
+    val diabetes: DiabetesSeverity = DiabetesSeverity.NONE,
+    val liver: LiverSeverity = LiverSeverity.NONE,
+    val tumor: TumorSeverity = TumorSeverity.NONE,
     val age: Int,
 )
 
-/** Сумма баллов: состояния плюс возрастная поправка. */
+/** Сумма баллов: состояния, три градации и возрастная поправка. */
 fun charlsonIndex(input: CharlsonInput): Int =
-    input.conditions.sumOf { it.points } + charlsonAgePoints(input.age)
+    input.conditions.sumOf { it.points } +
+        input.diabetes.points +
+        input.liver.points +
+        input.tumor.points +
+        charlsonAgePoints(input.age)
 
 /**
  * Ожидаемая 10-летняя выживаемость, % (Charlson 1987).
