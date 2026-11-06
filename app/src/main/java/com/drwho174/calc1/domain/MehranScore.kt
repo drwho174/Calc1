@@ -40,7 +40,7 @@ fun mehranPoints(input: MehranScoreInput): Int {
     if (input.iabp) sum += 5
     if (input.hypotension) sum += 5
     if (input.anaemia) sum += 3
-    if (input.diabetes) sum += 5
+    if (input.diabetes) sum += 3
     sum += contrastPoints
     sum += input.egfrCategory.points
     return sum

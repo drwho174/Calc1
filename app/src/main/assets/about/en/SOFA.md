@@ -11,7 +11,7 @@ scored from 0 to 4 points; the total ranges from 0 to 24.
 | Respiration, PaO2/FiO2 | ≥ 400 | < 400 | < 300 | < 200 on ventilation | < 100 on ventilation |
 | Coagulation, platelets ×10⁹/L | ≥ 150 | < 150 | < 100 | < 50 | < 20 |
 | Liver, bilirubin µmol/L | < 20 | 20–32 | 33–101 | 102–204 | > 204 |
-| Haemodynamics | MAP ≥ 70 | MAP < 70 | dopamine ≤ 5 or dobutamine | dopamine > 5 or adrenaline ≤ 0.1 | dopamine > 15 or adrenaline > 0.1 |
+| Haemodynamics | MAP ≥ 70 | MAP < 70 | dopamine ≤ 5 or dobutamine | dopamine > 5 or adrenaline ≤ 0.1 or noradrenaline ≤ 0.1 | dopamine > 15 or adrenaline > 0.1 or noradrenaline > 0.1 |
 | CNS, GCS | 15 | 13–14 | 10–12 | 6–9 | < 6 |
 | Kidneys, creatinine µmol/L | < 110 | 110–170 | 171–299 | 300–440 or urine output < 500 mL | > 440 or urine output < 200 mL |
 

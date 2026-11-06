@@ -29,12 +29,12 @@ fun leeRiskScore(input: LeeRiskInput): Int = listOf(
  * Риск MACE (сердечная смерть, инфаркт миокарда, остановка сердца), %.
  *
  * Значения валидационной когорты Lee 1999: 0 → 0,4 %, 1 → 0,9 %,
- * 2 → 7 %, 3 и более → 11 %.
+ * 2 → 6,6 %, 3 и более → 11 %.
  */
 fun leeMaceRiskPercent(score: Int): Double = when {
     score <= 0 -> 0.4
     score == 1 -> 0.9
-    score == 2 -> 7.0
+    score == 2 -> 6.6
     else -> 11.0
 }
 

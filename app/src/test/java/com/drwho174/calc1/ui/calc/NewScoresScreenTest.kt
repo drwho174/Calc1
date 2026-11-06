@@ -52,9 +52,9 @@ class NewScoresScreenTest {
         compose.onNodeWithText("Ишемическая болезнь сердца").performClick()
         compose.waitForIdle()
 
-        // Два предиктора: 7 % и высокий риск.
+        // Два предиктора: 6,6 % и высокий риск.
         compose.onNodeWithText("2 балла").assertExists()
-        compose.onNodeWithText("MACE · 7,0 %").assertExists()
+        compose.onNodeWithText("MACE · 6,6 %").assertExists()
         compose.onNodeWithText("Риск: высокий").assertExists()
     }
 

@@ -5,8 +5,10 @@ This calculator estimates the **glomerular filtration rate** using the CKD-EPI 2
 Formula:
 
 $$
-GFR = 142 * (Scr/A)^{B} * 0,9938^{age} * (1,012< if female>)
+GFR = 142 * (Scr/A)^{B} * 0,9938^{age} * (1,012)
 $$
+
+The 1,012 factor applies to women only.
 
 Where:
 

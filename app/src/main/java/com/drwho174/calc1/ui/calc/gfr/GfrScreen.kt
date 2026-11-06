@@ -20,6 +20,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.drwho174.calc1.R
 import com.drwho174.calc1.ui.common.toNumberOrNull
+import com.drwho174.calc1.domain.cockcroftGaultCrCl
 import com.drwho174.calc1.domain.estimateCkdEpi2021
 import com.drwho174.calc1.ui.common.format
 import com.drwho174.calc1.ui.components.ChoiceGroup
@@ -28,7 +29,7 @@ import com.drwho174.calc1.ui.components.ResultCard
 import com.drwho174.calc1.ui.theme.Calc1Theme
 
 /**
- * СКФ по CKD-EPI 2021.
+ * СКФ по CKD-EPI 2021 и клиренс креатинина по Кокрофту–Голту.
  *
  * Пол по умолчанию — мужской (как в прежней разметке), единицы измерения
  * вынесены в подпись карточки, чтобы значение не переносилось на вторую строку.
@@ -37,10 +38,12 @@ import com.drwho174.calc1.ui.theme.Calc1Theme
 fun GfrScreen(modifier: Modifier = Modifier) {
     var age by rememberSaveable { mutableStateOf("") }
     var creatinine by rememberSaveable { mutableStateOf("") }
+    var weight by rememberSaveable { mutableStateOf("") }
     var isFemale by rememberSaveable { mutableStateOf(false) }
 
     val ageYears = age.toNumberOrNull()
     val creatinineUmol = creatinine.toNumberOrNull()
+    val weightKg = weight.toNumberOrNull()
 
     val maleLabel = stringResource(R.string.Male)
     val femaleLabel = stringResource(R.string.Female)
@@ -49,6 +52,32 @@ fun GfrScreen(modifier: Modifier = Modifier) {
         stringResource(R.string.creatinineClearance),
         stringResource(R.string.gfr_unit),
     )
+    val crClTitle = stringResource(
+        R.string.result_with_unit,
+        stringResource(R.string.cockcroft_gault),
+        stringResource(R.string.unit_ml_min),
+    )
+
+    val ckdEpi = if (ageYears != null && creatinineUmol != null) {
+        estimateCkdEpi2021(
+            creatinineUmolPerL = creatinineUmol,
+            ageYears = ageYears,
+            isFemale = isFemale,
+        )
+    } else {
+        null
+    }
+
+    val crCl = if (ageYears != null && creatinineUmol != null && weightKg != null) {
+        cockcroftGaultCrCl(
+            creatinineUmolPerL = creatinineUmol,
+            ageYears = ageYears,
+            weightKg = weightKg,
+            isFemale = isFemale,
+        )
+    } else {
+        null
+    }
 
     Column(
         modifier = modifier
@@ -84,18 +113,21 @@ fun GfrScreen(modifier: Modifier = Modifier) {
             )
         }
 
-        // Карточка видна всегда: до ввода в ней стоит прочерк.
+        NumberField(
+            value = weight,
+            onValueChange = { weight = it },
+            label = stringResource(R.string.name_Weight),
+            suffix = stringResource(R.string.unit_kg),
+        )
+
+        // Карточки видны всегда: до ввода в них стоит прочерк.
         ResultCard(
             title = gfrTitle,
-            value = if (ageYears != null && creatinineUmol != null) {
-                estimateCkdEpi2021(
-                    creatinineUmolPerL = creatinineUmol,
-                    ageYears = ageYears,
-                    isFemale = isFemale,
-                ).format(2)
-            } else {
-                "—"
-            },
+            value = ckdEpi?.format(2) ?: "—",
+        )
+        ResultCard(
+            title = crClTitle,
+            value = crCl?.format(2) ?: "—",
         )
     }
 }

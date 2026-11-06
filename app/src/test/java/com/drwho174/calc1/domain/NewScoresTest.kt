@@ -67,7 +67,7 @@ class CharlsonComorbidityIndexTest {
 
     @Test
     fun tenYearSurvivalFollowsPublishedTable() {
-        assertEquals(99.0, charlsonTenYearSurvival(0), 0.001)
+        assertEquals(98.0, charlsonTenYearSurvival(0), 0.001)
         assertEquals(96.0, charlsonTenYearSurvival(1), 0.001)
         assertEquals(90.0, charlsonTenYearSurvival(2), 0.001)
         assertEquals(77.0, charlsonTenYearSurvival(3), 0.001)
@@ -135,28 +135,47 @@ class ElGanzouriIndexTest {
     }
 
     @Test
-    fun worstProfileScoresEleven() {
+    fun worstProfileScoresTwelve() {
         val input = ElGanzouriInput(
             mallampati = MallampatiClass.FOURTH,
             thyromental = ThyromentalDistance.BELOW_SIX,
-            mouthOpening = MouthOpening.BELOW_FIVE,
+            mouthOpening = MouthOpening.BELOW_FOUR,
             neckMovement = NeckMovement.BELOW_EIGHTY,
             prognathia = Prognathia.IMPOSSIBLE,
-            weight = BodyWeightBand.ABOVE_120,
-            difficultIntubation = DifficultIntubationHistory.PRESENT,
+            weight = BodyWeightBand.ABOVE_110,
+            difficultIntubation = DifficultIntubationHistory.DEFINITE,
         )
 
-        assertEquals(11, elGanzouriScore(input))
+        assertEquals(12, elGanzouriScore(input))
+    }
+
+    @Test
+    fun pointsMatchPublishedIndex() {
+        assertEquals(0, MallampatiClass.FIRST.points)
+        assertEquals(1, MallampatiClass.SECOND.points)
+        assertEquals(2, MallampatiClass.THIRD.points)
+        assertEquals(2, MallampatiClass.FOURTH.points)
+
+        assertEquals(0, MouthOpening.AT_LEAST_FOUR.points)
+        assertEquals(1, MouthOpening.BELOW_FOUR.points)
+
+        assertEquals(0, BodyWeightBand.BELOW_NINETY.points)
+        assertEquals(1, BodyWeightBand.FROM_NINETY_TO_110.points)
+        assertEquals(2, BodyWeightBand.ABOVE_110.points)
+
+        assertEquals(0, DifficultIntubationHistory.NONE.points)
+        assertEquals(1, DifficultIntubationHistory.QUESTIONABLE.points)
+        assertEquals(2, DifficultIntubationHistory.DEFINITE.points)
     }
 
     @Test
     fun riskClassesFollowThresholds() {
         assertEquals(AirwayRiskClass.LOW, elGanzouriRiskClass(0))
-        assertEquals(AirwayRiskClass.LOW, elGanzouriRiskClass(2))
-        assertEquals(AirwayRiskClass.MODERATE, elGanzouriRiskClass(3))
+        assertEquals(AirwayRiskClass.LOW, elGanzouriRiskClass(3))
         assertEquals(AirwayRiskClass.MODERATE, elGanzouriRiskClass(4))
-        assertEquals(AirwayRiskClass.HIGH, elGanzouriRiskClass(5))
-        assertEquals(AirwayRiskClass.HIGH, elGanzouriRiskClass(11))
+        assertEquals(AirwayRiskClass.MODERATE, elGanzouriRiskClass(7))
+        assertEquals(AirwayRiskClass.HIGH, elGanzouriRiskClass(8))
+        assertEquals(AirwayRiskClass.HIGH, elGanzouriRiskClass(12))
     }
 }
 
@@ -226,7 +245,7 @@ class LeeRiskIndexTest {
     fun maceRiskFollowsValidationCohort() {
         assertEquals(0.4, leeMaceRiskPercent(0), 0.001)
         assertEquals(0.9, leeMaceRiskPercent(1), 0.001)
-        assertEquals(7.0, leeMaceRiskPercent(2), 0.001)
+        assertEquals(6.6, leeMaceRiskPercent(2), 0.001)
         assertEquals(11.0, leeMaceRiskPercent(3), 0.001)
         assertEquals(11.0, leeMaceRiskPercent(6), 0.001)
     }

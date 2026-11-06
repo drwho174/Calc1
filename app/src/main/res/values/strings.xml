@@ -30,10 +30,10 @@
     <string name="subtitle_euroscore_2">Mortality risk in cardiac surgery</string>
     <string name="subtitle_hb_on_perfusion">Hb and Hct on cardiopulmonary bypass</string>
     <string name="subtitle_perfusion_calculator">Perfusion rate and flow index</string>
-    <string name="subtitle_oxygen_delivery">DO₂, VO₂ and CaO₂</string>
+    <string name="subtitle_oxygen_delivery">DO₂ and CaO₂</string>
     <string name="subtitle_glomerular_filtration_rate">CKD-EPI and creatinine clearance</string>
-    <string name="subtitle_ideal_body_mass">Devine, Robinson and Miller formulas</string>
-    <string name="subtitle_body_surface_area">BSA by Mosteller and Du Bois</string>
+    <string name="subtitle_ideal_body_mass">Devine formula</string>
+    <string name="subtitle_body_surface_area">BSA by Mosteller, Du Bois and Haycock</string>
     <string name="subtitle_oxygenation_params">PaO₂/FiO₂ and oxygenation index</string>
     <string name="subtitle_mehran_score">Contrast-induced nephropathy risk</string>
     <!--PerfusiologistCalculator Names-->
@@ -80,8 +80,8 @@
     <string name="poorEF">21–30%</string>
     <string name="veryPoorEF">⩽20%</string>
     <string name="noPulmonaryHipertension">&lt;31 mmHg</string>
-    <string name="moderatePulmonaryHipertension">31–54 mmHg</string>
-    <string name="severePulmonaryHipertension">⩾55 mmHg</string>
+    <string name="moderatePulmonaryHipertension">31–55 mmHg</string>
+    <string name="severePulmonaryHipertension">&gt;55 mmHg</string>
     <string name="elective">Elective</string>
     <string name="urgent">Urgent</string>
     <string name="emergency">Emergency</string>
@@ -107,7 +107,7 @@
     <string name="urgency">Urgency</string>
     <string name="procedureWeight">Procedure complexity</string>
 
-    <!--Mehrane score-->
+    <!--Mehran score-->
     <string name="contrast_volume">Contrast volume</string>
     <string name="congestive_heart_falure">Congestive heart failure</string>
     <string name="age_older_75">Age over 75 years</string>
@@ -173,6 +173,7 @@
     <string name="settings_theme_dark">Dark</string>
     <string name="percent_reset_hint">Double-tap the slider to return to 100 %</string>
     <string name="ckd_epi_title">GFR by CKD-EPI 2021</string>
+    <string name="cockcroft_gault">Cockcroft–Gault</string>
     <string name="calculate_gfr">Calculate GFR</string>
     <!-- BSA -->
     <string name="bsa_mosteller">Mosteller</string>
@@ -303,8 +304,8 @@
     <string name="sofa_cardiovascular_0">MAP ≥ 70</string>
     <string name="sofa_cardiovascular_1">MAP &lt; 70</string>
     <string name="sofa_cardiovascular_2">Dopamine ≤ 5 or dobutamine</string>
-    <string name="sofa_cardiovascular_3">Dopamine &gt; 5 or adrenaline ≤ 0.1</string>
-    <string name="sofa_cardiovascular_4">Dopamine &gt; 15 or adrenaline &gt; 0.1</string>
+    <string name="sofa_cardiovascular_3">Dopamine &gt; 5 or adrenaline ≤ 0.1 or noradrenaline ≤ 0.1</string>
+    <string name="sofa_cardiovascular_4">Dopamine &gt; 15 or adrenaline &gt; 0.1 or noradrenaline &gt; 0.1</string>
     <string name="sofa_cns">CNS, Glasgow Coma Scale</string>
     <string name="sofa_cns_info">Sum of the GCS at the worst state of the day.</string>
     <string name="sofa_cns_0">15</string>
@@ -325,18 +326,19 @@
     <string name="subtitle_el_ganzouri">Difficult intubation risk before anaesthesia</string>
     <string name="egri_mallampati">Mallampati class</string>
     <string name="egri_mallampati_info">Visibility of the oropharyngeal structures with the mouth open and without phonation.</string>
-    <string name="egri_mallampati_0">I–II</string>
-    <string name="egri_mallampati_1">III</string>
-    <string name="egri_mallampati_2">IV</string>
+    <string name="egri_mallampati_0">I</string>
+    <string name="egri_mallampati_1">II</string>
+    <string name="egri_mallampati_2">III</string>
+    <string name="egri_mallampati_3">IV</string>
     <string name="egri_thyromental">Thyromental distance</string>
     <string name="egri_thyromental_info">Distance from the chin to the thyroid cartilage with the head extended.</string>
     <string name="egri_thyromental_0">≥ 6.5 cm</string>
-    <string name="egri_thyromental_1">6–6.4 cm</string>
+    <string name="egri_thyromental_1">6–6.5 cm</string>
     <string name="egri_thyromental_2">&lt; 6 cm</string>
     <string name="egri_mouth">Mouth opening</string>
     <string name="egri_mouth_info">Maximum distance between the incisors when the mouth is opened.</string>
-    <string name="egri_mouth_0">≥ 5 cm</string>
-    <string name="egri_mouth_1">&lt; 5 cm</string>
+    <string name="egri_mouth_0">≥ 4 cm</string>
+    <string name="egri_mouth_1">&lt; 4 cm</string>
     <string name="egri_neck">Neck mobility</string>
     <string name="egri_neck_info">Range of cervical extension when trying to tilt the head back.</string>
     <string name="egri_neck_0">&gt; 90°</string>
@@ -348,13 +350,14 @@
     <string name="egri_prognathia_1">Impossible</string>
     <string name="egri_weight">Body weight</string>
     <string name="egri_weight_info">Patient weight before surgery.</string>
-    <string name="egri_weight_0">&lt; 110 kg</string>
-    <string name="egri_weight_1">110–120 kg</string>
-    <string name="egri_weight_2">&gt; 120 kg</string>
+    <string name="egri_weight_0">&lt; 90 kg</string>
+    <string name="egri_weight_1">90–110 kg</string>
+    <string name="egri_weight_2">&gt; 110 kg</string>
     <string name="egri_history">Difficult intubation in the history</string>
     <string name="egri_history_info">Documented difficulty at a previous intubation.</string>
     <string name="egri_history_0">No</string>
-    <string name="egri_history_1">Yes</string>
+    <string name="egri_history_1">Questionable</string>
+    <string name="egri_history_2">Definite</string>
 
     <!-- ARISCAT -->
     <string name="name_ariscat">ARISCAT score</string>

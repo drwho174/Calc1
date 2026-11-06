@@ -12,7 +12,7 @@ data class OxygenDeliveryInput(
     val hemoglobinGPerL: Double,
     val spo2Percent: Double,
     val pao2MmHg: Double,
-    val etco2Percent: Double,
+    val etco2MmHg: Double,
     val freshGasFlowLMin: Double,
 )
 
@@ -23,7 +23,7 @@ data class OxygenDeliveryResult(
     val oxygenDelivery: Double,
     /** DO2i, мл/мин/м². */
     val oxygenDeliveryIndex: Double,
-    /** VCO2i, мл/мин. */
+    /** VCO2i, мл/мин/м². */
     val co2ProductionIndex: Double,
     /** DO2i / VCO2i. */
     val do2ToVco2Ratio: Double,
@@ -41,7 +41,7 @@ fun calculateOxygenDelivery(input: OxygenDeliveryInput): OxygenDeliveryResult {
     val oxygenDelivery = input.cardiacOutputLMin * arterialOxygenContent * 10
     val oxygenDeliveryIndex = oxygenDelivery / input.bsaM2
     val co2ProductionIndex =
-        (input.etco2Percent * input.freshGasFlowLMin * 1000) / (input.bsaM2 * 760)
+        (input.etco2MmHg * input.freshGasFlowLMin * 1000) / (input.bsaM2 * 760)
     val ratio = oxygenDeliveryIndex / co2ProductionIndex
 
     return OxygenDeliveryResult(

@@ -77,6 +77,12 @@ class MehranScoreTest {
     }
 
     @Test
+    fun `diabetes gives three points`() {
+        val base = emptyInput()
+        assertEquals(3, mehranPoints(base.copy(diabetes = true)))
+    }
+
+    @Test
     fun `risk tables match the published thresholds`() {
         assertEquals(7.5, mehranCinRiskPercent(5), EPS)
         assertEquals(0.04, mehranDialysisRiskPercent(5), EPS)

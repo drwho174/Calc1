@@ -52,4 +52,19 @@ class GfrScreenTest {
 
         compose.onNodeWithText("80,20").assertExists()
     }
+
+    @Test
+    fun male60_weight70_showsCockcroftGault() {
+        compose.setContent {
+            Calc1Theme { GfrScreen() }
+        }
+
+        compose.onAllNodes(hasSetTextAction())[0].performTextInput("60")
+        compose.onAllNodes(hasSetTextAction())[1].performTextInput("88.4055")
+        compose.onAllNodes(hasSetTextAction())[2].performTextInput("70")
+        compose.waitForIdle()
+
+        // CrCl = (140 − 60) × 70 / (72 × 1) = 77,78 мл/мин.
+        compose.onNodeWithText("77,78").assertExists()
+    }
 }

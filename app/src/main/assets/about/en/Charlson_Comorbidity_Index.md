@@ -23,13 +23,14 @@ Three conditions are graded and count **once**: diabetes (1 or 2 points), liver 
 | 50–59 years | +1 |
 | 60–69 years | +2 |
 | 70–79 years | +3 |
-| ≥ 80 years | +4 |
+| 80–89 years | +4 |
+| 90–99 years | +5 |
 
 ### Interpretation
 
 | Index | 10-year survival |
 |--------|------------------------|
-| 0 | 99 % |
+| 0 | 98 % |
 | 1 | 96 % |
 | 2 | 90 % |
 | 3 | 77 % |

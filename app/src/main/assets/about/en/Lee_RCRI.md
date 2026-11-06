@@ -21,7 +21,7 @@ Six independent predictors, total 0–6.
 |---|---|
 | 0 | 0.4 % |
 | 1 | 0.9 % |
-| 2 | 7 % |
+| 2 | 6.6 % |
 | ≥ 3 | 11 % |
 
 The values correspond to the validation cohort of the original study.

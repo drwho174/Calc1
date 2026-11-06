@@ -69,7 +69,7 @@ fun OxygenDeliveryScreen(modifier: Modifier = Modifier) {
                 hemoglobinGPerL = hemoglobinValue,
                 spo2Percent = spo2Value,
                 pao2MmHg = pao2Value,
-                etco2Percent = etco2Value,
+                etco2MmHg = etco2Value,
                 freshGasFlowLMin = freshGasFlowValue,
             )
         )
@@ -179,7 +179,7 @@ fun OxygenDeliveryScreen(modifier: Modifier = Modifier) {
                     title = stringResource(
                         R.string.result_with_unit,
                         stringResource(R.string.vco2i),
-                        unitMlMin,
+                        stringResource(R.string.unit_ml_min_m2),
                     ),
                     value = result?.co2ProductionIndex?.format(1) ?: dash,
                 ),

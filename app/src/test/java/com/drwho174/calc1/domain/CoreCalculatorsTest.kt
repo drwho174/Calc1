@@ -58,6 +58,24 @@ class CkdEpiTest {
         assertEquals(110.7255996035549, atBoundary, EPS)
         assertEquals(109.26709105693676, above, EPS)
     }
+
+    @Test
+    fun `cockcroft gault male 60 years 70 kg creatinine 1 mg per dl`() {
+        assertEquals(
+            77.77777777777777,
+            cockcroftGaultCrCl(88.4055, 60.0, 70.0, isFemale = false),
+            EPS,
+        )
+    }
+
+    @Test
+    fun `cockcroft gault female 70 years 60 kg applies 0_85 factor`() {
+        assertEquals(
+            49.58333333333333,
+            cockcroftGaultCrCl(88.4055, 70.0, 60.0, isFemale = true),
+            EPS,
+        )
+    }
 }
 
 class BsaTest {

@@ -41,9 +41,10 @@ import com.drwho174.calc1.ui.components.RiskBadge
 import com.drwho174.calc1.ui.theme.Calc1Theme
 
 private fun mallampatiLabel(value: MallampatiClass): Int = when (value) {
-    MallampatiClass.FIRST_SECOND -> R.string.egri_mallampati_0
-    MallampatiClass.THIRD -> R.string.egri_mallampati_1
-    MallampatiClass.FOURTH -> R.string.egri_mallampati_2
+    MallampatiClass.FIRST -> R.string.egri_mallampati_0
+    MallampatiClass.SECOND -> R.string.egri_mallampati_1
+    MallampatiClass.THIRD -> R.string.egri_mallampati_2
+    MallampatiClass.FOURTH -> R.string.egri_mallampati_3
 }
 
 private fun thyromentalLabel(value: ThyromentalDistance): Int = when (value) {
@@ -53,8 +54,8 @@ private fun thyromentalLabel(value: ThyromentalDistance): Int = when (value) {
 }
 
 private fun mouthOpeningLabel(value: MouthOpening): Int = when (value) {
-    MouthOpening.AT_LEAST_FIVE -> R.string.egri_mouth_0
-    MouthOpening.BELOW_FIVE -> R.string.egri_mouth_1
+    MouthOpening.AT_LEAST_FOUR -> R.string.egri_mouth_0
+    MouthOpening.BELOW_FOUR -> R.string.egri_mouth_1
 }
 
 private fun neckMovementLabel(value: NeckMovement): Int = when (value) {
@@ -69,26 +70,27 @@ private fun prognathiaLabel(value: Prognathia): Int = when (value) {
 }
 
 private fun weightLabel(value: BodyWeightBand): Int = when (value) {
-    BodyWeightBand.BELOW_110 -> R.string.egri_weight_0
-    BodyWeightBand.FROM_110_TO_120 -> R.string.egri_weight_1
-    BodyWeightBand.ABOVE_120 -> R.string.egri_weight_2
+    BodyWeightBand.BELOW_NINETY -> R.string.egri_weight_0
+    BodyWeightBand.FROM_NINETY_TO_110 -> R.string.egri_weight_1
+    BodyWeightBand.ABOVE_110 -> R.string.egri_weight_2
 }
 
 private fun historyLabel(value: DifficultIntubationHistory): Int = when (value) {
-    DifficultIntubationHistory.ABSENT -> R.string.egri_history_0
-    DifficultIntubationHistory.PRESENT -> R.string.egri_history_1
+    DifficultIntubationHistory.NONE -> R.string.egri_history_0
+    DifficultIntubationHistory.QUESTIONABLE -> R.string.egri_history_1
+    DifficultIntubationHistory.DEFINITE -> R.string.egri_history_2
 }
 
 /** Шкала Эль-Ганзури: семь предоперационных критериев трудной интубации. */
 @Composable
 fun ElGanzouriScreen(modifier: Modifier = Modifier) {
-    var mallampati by rememberSaveable { mutableStateOf(MallampatiClass.FIRST_SECOND) }
+    var mallampati by rememberSaveable { mutableStateOf(MallampatiClass.FIRST) }
     var thyromental by rememberSaveable { mutableStateOf(ThyromentalDistance.AT_LEAST_SIX_HALF) }
-    var mouthOpening by rememberSaveable { mutableStateOf(MouthOpening.AT_LEAST_FIVE) }
+    var mouthOpening by rememberSaveable { mutableStateOf(MouthOpening.AT_LEAST_FOUR) }
     var neckMovement by rememberSaveable { mutableStateOf(NeckMovement.ABOVE_NINETY) }
     var prognathia by rememberSaveable { mutableStateOf(Prognathia.POSSIBLE) }
-    var weight by rememberSaveable { mutableStateOf(BodyWeightBand.BELOW_110) }
-    var history by rememberSaveable { mutableStateOf(DifficultIntubationHistory.ABSENT) }
+    var weight by rememberSaveable { mutableStateOf(BodyWeightBand.BELOW_NINETY) }
+    var history by rememberSaveable { mutableStateOf(DifficultIntubationHistory.NONE) }
 
     val score = elGanzouriScore(
         ElGanzouriInput(

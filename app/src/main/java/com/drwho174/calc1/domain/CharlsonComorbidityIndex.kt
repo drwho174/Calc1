@@ -75,7 +75,7 @@ fun charlsonIndex(input: CharlsonInput): Int =
  * Для индекса 6 и выше в публикации даётся одно значение — 2 %.
  */
 fun charlsonTenYearSurvival(index: Int): Double = when {
-    index <= 0 -> 99.0
+    index <= 0 -> 98.0
     index == 1 -> 96.0
     index == 2 -> 90.0
     index == 3 -> 77.0

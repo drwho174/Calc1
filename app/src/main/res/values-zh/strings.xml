@@ -30,10 +30,10 @@
     <string name="subtitle_euroscore_2">心脏手术的死亡风险</string>
     <string name="subtitle_hb_on_perfusion">体外循环中的血红蛋白和红细胞压积</string>
     <string name="subtitle_perfusion_calculator">灌注流量与流量指数</string>
-    <string name="subtitle_oxygen_delivery">DO₂、VO₂ 与 CaO₂</string>
+    <string name="subtitle_oxygen_delivery">DO₂ 与 CaO₂</string>
     <string name="subtitle_glomerular_filtration_rate">CKD-EPI 与肌酐清除率</string>
-    <string name="subtitle_ideal_body_mass">Devine、Robinson、Miller 公式</string>
-    <string name="subtitle_body_surface_area">Mosteller 与 Du Bois 体表面积</string>
+    <string name="subtitle_ideal_body_mass">Devine 公式</string>
+    <string name="subtitle_body_surface_area">Mosteller、Du Bois 与 Haycock 体表面积</string>
     <string name="subtitle_oxygenation_params">PaO₂/FiO₂ 与氧合指数</string>
     <string name="subtitle_mehran_score">对比剂肾病风险</string>
     <!--PerfusiologistCalculator Names-->
@@ -80,8 +80,8 @@
     <string name="poorEF">21–30%</string>
     <string name="veryPoorEF">⩽20%</string>
     <string name="noPulmonaryHipertension">&lt;31 mmHg</string>
-    <string name="moderatePulmonaryHipertension">31–54 mmHg</string>
-    <string name="severePulmonaryHipertension">⩾55 mmHg</string>
+    <string name="moderatePulmonaryHipertension">31–55 mmHg</string>
+    <string name="severePulmonaryHipertension">&gt;55 mmHg</string>
     <string name="elective">择期</string>
     <string name="urgent">限期</string>
     <string name="emergency">急诊</string>
@@ -107,7 +107,7 @@
     <string name="urgency">手术时机</string>
     <string name="procedureWeight">手术复杂度</string>
 
-    <!--Mehrane score-->
+    <!--Mehran score-->
     <string name="contrast_volume">造影剂用量</string>
     <string name="congestive_heart_falure">充血性心力衰竭</string>
     <string name="age_older_75">年龄大于 75 岁</string>
@@ -173,6 +173,7 @@
     <string name="settings_theme_dark">深色</string>
     <string name="percent_reset_hint">双击滑块可恢复 100 %</string>
     <string name="ckd_epi_title">CKD-EPI 2021 肾小球滤过率</string>
+    <string name="cockcroft_gault">Cockcroft–Gault</string>
     <string name="calculate_gfr">计算肾小球滤过率</string>
     <!-- BSA -->
     <string name="bsa_mosteller">Mosteller 公式</string>
@@ -303,8 +304,8 @@
     <string name="sofa_cardiovascular_0">MAP ≥ 70</string>
     <string name="sofa_cardiovascular_1">MAP &lt; 70</string>
     <string name="sofa_cardiovascular_2">多巴胺 ≤ 5 或多巴酚丁胺</string>
-    <string name="sofa_cardiovascular_3">多巴胺 &gt; 5 或肾上腺素 ≤ 0.1</string>
-    <string name="sofa_cardiovascular_4">多巴胺 &gt; 15 或肾上腺素 &gt; 0.1</string>
+    <string name="sofa_cardiovascular_3">多巴胺 &gt; 5 或肾上腺素 ≤ 0.1 或去甲肾上腺素 ≤ 0.1</string>
+    <string name="sofa_cardiovascular_4">多巴胺 &gt; 15 或肾上腺素 &gt; 0.1 或去甲肾上腺素 &gt; 0.1</string>
     <string name="sofa_cns">中枢神经，格拉斯哥昏迷评分</string>
     <string name="sofa_cns_info">当日状态最差时的 GCS 总分。</string>
     <string name="sofa_cns_0">15</string>
@@ -325,18 +326,19 @@
     <string name="subtitle_el_ganzouri">麻醉前困难插管风险</string>
     <string name="egri_mallampati">Mallampati 分级</string>
     <string name="egri_mallampati_info">张口且不发声时口咽结构的可见度。</string>
-    <string name="egri_mallampati_0">I–II</string>
-    <string name="egri_mallampati_1">III</string>
-    <string name="egri_mallampati_2">IV</string>
+    <string name="egri_mallampati_0">I</string>
+    <string name="egri_mallampati_1">II</string>
+    <string name="egri_mallampati_2">III</string>
+    <string name="egri_mallampati_3">IV</string>
     <string name="egri_thyromental">颏甲距离</string>
     <string name="egri_thyromental_info">头后仰时颏部至甲状软骨的距离。</string>
     <string name="egri_thyromental_0">≥ 6.5 cm</string>
-    <string name="egri_thyromental_1">6–6.4 cm</string>
+    <string name="egri_thyromental_1">6–6.5 cm</string>
     <string name="egri_thyromental_2">&lt; 6 cm</string>
     <string name="egri_mouth">张口度</string>
     <string name="egri_mouth_info">张口时上下切牙之间的最大距离。</string>
-    <string name="egri_mouth_0">≥ 5 cm</string>
-    <string name="egri_mouth_1">&lt; 5 cm</string>
+    <string name="egri_mouth_0">≥ 4 cm</string>
+    <string name="egri_mouth_1">&lt; 4 cm</string>
     <string name="egri_neck">颈部活动度</string>
     <string name="egri_neck_info">尝试后仰头部时颈椎的后伸范围。</string>
     <string name="egri_neck_0">&gt; 90°</string>
@@ -348,13 +350,14 @@
     <string name="egri_prognathia_1">不可以</string>
     <string name="egri_weight">体重</string>
     <string name="egri_weight_info">术前患者体重。</string>
-    <string name="egri_weight_0">&lt; 110 kg</string>
-    <string name="egri_weight_1">110–120 kg</string>
-    <string name="egri_weight_2">&gt; 120 kg</string>
+    <string name="egri_weight_0">&lt; 90 kg</string>
+    <string name="egri_weight_1">90–110 kg</string>
+    <string name="egri_weight_2">&gt; 110 kg</string>
     <string name="egri_history">既往困难插管</string>
     <string name="egri_history_info">既往插管时有记录在案的困难。</string>
     <string name="egri_history_0">否</string>
-    <string name="egri_history_1">是</string>
+    <string name="egri_history_1">不确定</string>
+    <string name="egri_history_2">确定</string>
 
     <!-- ARISCAT -->
     <string name="name_ariscat">ARISCAT 评分</string>

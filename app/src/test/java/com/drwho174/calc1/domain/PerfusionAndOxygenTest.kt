@@ -89,7 +89,7 @@ class OxygenDeliveryTest {
         hemoglobinGPerL = 120.0,
         spo2Percent = 98.0,
         pao2MmHg = 100.0,
-        etco2Percent = 35.0,
+        etco2MmHg = 35.0,
         freshGasFlowLMin = 2.0,
     )
 

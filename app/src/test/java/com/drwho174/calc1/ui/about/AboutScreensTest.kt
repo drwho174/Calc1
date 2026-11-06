@@ -39,7 +39,7 @@ class AboutScreensTest {
     fun mehranAbout_light_showsScoreTable() {
         compose.setContent {
             Calc1Theme(darkTheme = false) {
-                AboutScreen(assetPath = "MehraneScore.md")
+                AboutScreen(assetPath = "MehranScore.md")
             }
         }
 

@@ -115,7 +115,7 @@ val calculatorDestinations: List<CalculatorDestination> = listOf(
         CalculatorId.MEHRAN,
         R.string.name_mehran_score,
         R.string.subtitle_mehran_score,
-        "MehraneScore.md",
+        "MehranScore.md",
     ),
     CalculatorDestination(
         CalculatorId.CHARLSON,
