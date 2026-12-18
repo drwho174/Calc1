@@ -36,6 +36,7 @@ import com.drwho174.calc1.ui.about.openAuthorEmail
 import com.drwho174.calc1.ui.about.openAuthorTelegram
 import com.drwho174.calc1.ui.calc.bsa.BsaScreen
 import com.drwho174.calc1.ui.calc.ariscat.AriscatScreen
+import com.drwho174.calc1.ui.calc.bloodvolume.BloodVolumeScreen
 import com.drwho174.calc1.ui.calc.charlson.CharlsonScreen
 import com.drwho174.calc1.ui.calc.egri.ElGanzouriScreen
 import com.drwho174.calc1.ui.calc.euroscore.EuroScoreScreen
@@ -132,6 +133,7 @@ fun Calc1App(
                     when (route.id) {
                         CalculatorId.EUROSCORE -> EuroScoreScreen(screenModifier)
                         CalculatorId.HB_PERFUSION -> HbPerfusionScreen(screenModifier)
+                        CalculatorId.BLOOD_VOLUME -> BloodVolumeScreen(screenModifier)
                         CalculatorId.PERFUSIOLOGIST -> PerfusiologistScreen(screenModifier)
                         CalculatorId.OXYGEN -> OxygenDeliveryScreen(screenModifier)
                         CalculatorId.GFR -> GfrScreen(screenModifier)

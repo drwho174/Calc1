@@ -1,12 +1,10 @@
 package com.drwho174.calc1.domain
 
-import kotlin.math.pow
-
 /**
  * Расчёт гемоглобина на перфузии по Allen и Nadler.
  *
- * Формулы перенесены из HbPerfusion.kt без изменений, включая коэффициенты
- * 0.045 / 0.0328 и деление объёмов на 1000 (литры).
+ * Объёмы крови берутся из общих формул [allenLiters] и [nadlerLiters]
+ * (BloodVolume.kt), коэффициенты — из оригинальных публикаций.
  */
 data class HbPerfusionInput(
     val heightCm: Double,
@@ -34,23 +32,9 @@ data class HbPerfusionResult(
 )
 
 fun calculateHbPerfusion(input: HbPerfusionInput): HbPerfusionResult {
-    fun allen(): Double {
-        val heightM = input.heightCm / 100
-        return if (input.isFemale) {
-            0.414 * heightM.pow(3) + 0.0328 * input.weightKg - 0.03
-        } else {
-            0.417 * heightM.pow(3) + 0.045 * input.weightKg - 0.03
-        }
-    }
+    fun allen(): Double = allenLiters(input.heightCm, input.weightKg, input.isFemale)
 
-    fun nadler(): Double {
-        val heightM = input.heightCm / 100
-        return if (input.isFemale) {
-            (356 * heightM.pow(3) + 33.1 * input.weightKg + 183) / 1000
-        } else {
-            (367 * heightM.pow(3) + 32.2 * input.weightKg + 604) / 1000
-        }
-    }
+    fun nadler(): Double = nadlerLiters(input.heightCm, input.weightKg, input.isFemale)
 
     fun pair(circulatingBloodVolume: Double): Pair<Double, Double> {
         val exfusedHb = input.hemoglobinGPerL * input.exfusionMl / 1000

@@ -34,6 +34,7 @@ data class AboutRoute(val assetName: String) : CalcRoute
 enum class CalculatorId {
     EUROSCORE,
     HB_PERFUSION,
+    BLOOD_VOLUME,
     PERFUSIOLOGIST,
     OXYGEN,
     GFR,
@@ -74,6 +75,12 @@ val calculatorDestinations: List<CalculatorDestination> = listOf(
         R.string.name_hb_on_perfusion,
         R.string.subtitle_hb_on_perfusion,
         "Hb_On_Perfusion.md",
+    ),
+    CalculatorDestination(
+        CalculatorId.BLOOD_VOLUME,
+        R.string.name_blood_volume,
+        R.string.subtitle_blood_volume,
+        "Blood_Volume.md",
     ),
     CalculatorDestination(
         CalculatorId.PERFUSIOLOGIST,

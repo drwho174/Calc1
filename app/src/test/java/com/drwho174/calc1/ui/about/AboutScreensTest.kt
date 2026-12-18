@@ -60,6 +60,18 @@ class AboutScreensTest {
     }
 
     @Test
+    fun bloodVolumeAbout_light_showsFormulas() {
+        compose.setContent {
+            Calc1Theme(darkTheme = false) {
+                AboutScreen(assetPath = "Blood_Volume.md")
+            }
+        }
+
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("src/test/screenshots/about_blood_volume_light.png")
+    }
+
+    @Test
     fun appAbout_showsVersionAndContacts() {
         compose.setContent {
             Calc1Theme(darkTheme = false) {

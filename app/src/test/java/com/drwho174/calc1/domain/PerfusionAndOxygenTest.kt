@@ -31,8 +31,8 @@ class HbPerfusionTest {
 
         assertEquals(108.39171237913595, result.beforeCpbAllen, EPS)
         assertEquals(82.86263541553463, result.afterCpbAllen, EPS)
-        assertEquals(107.12742200236814, result.beforeCpbNadler, EPS)
-        assertEquals(79.7107377472973, result.afterCpbNadler, EPS)
+        assertEquals(107.12440743035856, result.beforeCpbNadler, EPS)
+        assertEquals(79.70338903578326, result.afterCpbNadler, EPS)
     }
 
     @Test

@@ -9,6 +9,7 @@
     <string name="name_main_menu">Main menu</string>
     <string name="name_euroscore_2">EuroSCORE 2</string>
     <string name="name_hb_on_perfusion">Haemoglobin on cardiopulmonary bypass</string>
+    <string name="name_blood_volume">Estimated blood volume</string>
     <string name="name_oxygen_delivery">Oxygen delivery</string>
     <string name="name_perfusion_calculator">Perfusionist calculator</string>
     <string name="name_glomerular_filtration_rate">GFR</string>
@@ -29,6 +30,7 @@
     <string name="favorites_show_all">Show all calculators</string>
     <string name="subtitle_euroscore_2">Mortality risk in cardiac surgery</string>
     <string name="subtitle_hb_on_perfusion">Hb and Hct on cardiopulmonary bypass</string>
+    <string name="subtitle_blood_volume">Nadler and Allen formulas</string>
     <string name="subtitle_perfusion_calculator">Perfusion rate and flow index</string>
     <string name="subtitle_oxygen_delivery">DO₂ and CaO₂</string>
     <string name="subtitle_glomerular_filtration_rate">CKD-EPI and creatinine clearance</string>
@@ -404,5 +406,15 @@
     <string name="lee_insulin_therapy_info">Diabetes requiring insulin before surgery.</string>
     <string name="lee_creatinine_above_177">Creatinine &gt; 177 µmol/L</string>
     <string name="lee_creatinine_above_177_info">Serum creatinine above 2 mg/dL, which corresponds to 177 µmol/L.</string>
+
+    <!-- Blood volume -->
+    <string name="blood_volume_bmi">BMI</string>
+    <string name="unit_kg_m2">kg/m²</string>
+    <string name="blood_volume_nadler">Nadler</string>
+    <string name="blood_volume_allen">Allen</string>
+    <string name="blood_volume_obesity_title">Obesity (BMI ≥ 30)</string>
+    <string name="blood_volume_lemmens">Lemmens–Bernstein</string>
+    <string name="blood_volume_nadler_aibw">Nadler (AIBW)</string>
+    <string name="blood_volume_obesity_hint">At BMI ≥ 30, normal-weight formulas are less accurate — use Lemmens–Bernstein and Nadler with AIBW. Estimate, not measurement.</string>
 
 </resources>
